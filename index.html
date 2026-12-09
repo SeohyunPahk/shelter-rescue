@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#B74343">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>쉘터 구조 정보</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="?" id="home-link" aria-label="쉘터 구조 정보 처음으로"><span class="brand-symbol" aria-hidden="true">+</span><span>쉘터 구조 정보<small>SHELTER RESCUE</small></span></a>
+      <span class="prototype">설계 프로토타입</span>
+    </header>
+    <div class="mode-banner" id="mode-banner" role="status">저장 방식 확인 중</div>
+    <div class="shelter-strip"><span>쉘터 ID</span><strong id="shelter-id">미선택</strong><button type="button" id="change-id" class="text-button" hidden>ID 변경</button></div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    <main id="main" tabindex="-1"></main>
+    <footer><span class="footer-cross" aria-hidden="true">+</span> 한 번의 스캔으로, 구조에 필요한 정보까지.<small>인터넷 연결이 필요한 학생 디자인 시연입니다.<br>QR 스캔만으로 구조 요청이나 위치 전송이 이루어지지 않습니다.</small></footer>
+  </div>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <span class="eyebrow">쉘터 재사용</span><h2 id="reset-title">정보를 초기화할까요?</h2>
+      <p><strong id="reset-id"></strong>에 저장된 사용자 정보를 삭제합니다. 삭제 후 복구할 수 없습니다.</p>
+      <div class="dialog-actions"><button value="cancel" class="button secondary">취소</button><button value="reset" class="button danger">정보 삭제</button></div>
+    </form>
+  </dialog>
+  <noscript><p class="message">이 화면은 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 허용해 주세요.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function validId(id) { return id.matches('^[A-Z0-9][A-Z0-9_-]{1,39}$'); }
+    function gateHash() { return get(/databases/$(database)/documents/privateConfig/rescuerGate).data.codeHash; }
+    function isRescuer() {
+      let session = get(/databases/$(database)/documents/rescuerSessions/$(request.auth.uid)).data;
+      return signedIn() && session.codeHash == gateHash()
+        && request.time < session.createdAt + duration.value(15, 'm');
+    }
+    function short(p, key, max) { return p[key] is string && p[key].size() <= max; }
+    function validProfile(p) {
+      return p is map
+        && p.keys().hasAll(['name','age','gender','bloodType','rh','conditions','medication','allergies','contactName','contactRelation','contactPhone','startPoint','route','expectedReturn','notes'])
+        && p.keys().hasOnly(['name','age','gender','bloodType','rh','conditions','medication','allergies','contactName','contactRelation','contactPhone','startPoint','route','expectedReturn','notes'])
+        && short(p,'name',80) && p.name.size() > 0
+        && short(p,'age',3) && p.age.matches('^([0-9]{1,3})?$')
+        && p.gender in ['', '여성','남성','기타','응답하지 않음']
+        && p.bloodType in ['', 'A','B','O','AB'] && p.rh in ['', 'Rh+','Rh-']
+        && short(p,'conditions',1500) && short(p,'medication',1500) && short(p,'allergies',1500)
+        && short(p,'contactName',80) && short(p,'contactRelation',80) && short(p,'contactPhone',30)
+        && short(p,'startPoint',200) && short(p,'route',1500) && short(p,'expectedReturn',40) && short(p,'notes',1500);
+    }
+    function validRecord() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['ownerUid','profile','updatedAt'])
+        && d.keys().hasOnly(['ownerUid','profile','updatedAt'])
+        && d.ownerUid == request.auth.uid && d.updatedAt == request.time && validProfile(d.profile);
+    }
+    // Set this one document with the Firebase console/Admin SDK. No browser can read it.
+    match /privateConfig/{doc} { allow read, write: if false; }
+    match /rescuerSessions/{uid} {
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['codeHash','createdAt'])
+        && request.resource.data.keys().hasOnly(['codeHash','createdAt'])
+        && request.resource.data.codeHash == gateHash()
+        && request.resource.data.createdAt == request.time;
+      allow delete: if signedIn() && request.auth.uid == uid;
+      allow read: if false;
+    }
+    match /shelters/{id} {
+      // Empty get permits first registration; lists and other users' cards stay private.
+      allow get: if signedIn() && validId(id) && (
+        !exists(/databases/$(database)/documents/shelters/$(id))
+        || resource.data.ownerUid == request.auth.uid || isRescuer());
+      allow list: if false;
+      allow create: if signedIn() && validId(id) && validRecord();
+      allow update: if signedIn() && validId(id) && resource.data.ownerUid == request.auth.uid && validRecord();
+      allow delete: if signedIn() && validId(id) && isRescuer();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
