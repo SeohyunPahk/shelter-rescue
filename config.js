@@ -4,7 +4,7 @@ export const CONFIG = Object.freeze({
   mode: 'auto', // auto: Firebase when configured, otherwise local. Also: local / firebase.
   // SHA-256 of the default demo code. Change with scripts/hash-code.mjs.
   // Only used by local demo mode. NEVER publish the Firebase gate hash here.
-  localRescuerCodeHash: 'f2978ea1ceaef7962f641fec7e7a4f943a821e4a98bb81a70e21419ea839ca7b',
+  localRescuerCodeHash: '3038bfb575bee6a0e61945eff8784835bb2c720634e42734678c083994b7f018',
   sessionMinutes: 15,
   firebase: {
     apiKey: '',

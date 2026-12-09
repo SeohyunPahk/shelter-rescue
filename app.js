@@ -132,7 +132,7 @@ async function userForm() {
 }
 function login() {
   render(`${backButton()}<span class="eyebrow">RESCUER ACCESS</span><h1>구조대 전용 조회</h1><p class="intro">현장에서 확인한 쉘터의 구조 정보를 조회합니다. 구조대 접근 코드를 입력해 주세요.</p>
-    <form id="login-form" class="login-box"><label class="field"><span>구조대 접근 코드</span><input type="password" name="accessCode" required minlength="4" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="접근 코드 입력" aria-describedby="access-help"><small id="access-help">인증 후 최대 15분 동안 확인할 수 있습니다.</small></label><button type="submit" class="button">구조 정보 확인</button></form><p class="login-foot">정보가 보이지 않으면 쉘터 ID와 네트워크 연결을 확인해 주세요.</p>`, 'login');
+    <form id="login-form" class="login-box"><label class="field"><span>구조대 접근 코드</span><input type="password" name="accessCode" required minlength="3" inputmode="numeric" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="접근 코드 입력" aria-describedby="access-help"><small id="access-help">인증 후 최대 15분 동안 확인할 수 있습니다.</small></label><button type="submit" class="button">구조 정보 확인</button></form><p class="login-foot">정보가 보이지 않으면 쉘터 ID와 네트워크 연결을 확인해 주세요.</p>`, 'login');
   bindHome();
   document.querySelector('#login-form').addEventListener('submit', event => {
     event.preventDefault();
